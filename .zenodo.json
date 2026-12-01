@@ -1,0 +1,40 @@
+{
+  "title": "Constructive Derivation of the Monomer-Topological-Defect Correspondence from the Grassmann-Integral Representation of the 2D Classical Dimer Model: Formal Proof in Lean 4",
+  "upload_type": "software",
+  "access_right": "open",
+  "description": "Complete constructive resolution of OpenProblemBench ORB-PHYS-60 (ARXC-30110, arXiv:2610.11118v1; Powell, arXiv:2606.17154). Starting from Powell's exact bipartite Grassmann-integral representation on both square (z=4) and honeycomb (z=3) lattices, proves (i) exact U(1) sublattice charge selection rule (vanishing whenever k_A != k_B, in particular for same-sublattice monomer pairs) and punctured-torus Kasteleyn parity restoration via dual Z_2 Dirac-string branch cuts Gamma* preserving the spin-sector sum (1/2) sum varpi_p Z_p with interior gauge and endpoint-plaquette invariance; (ii) Fujikawa chiral bosonization of the singular branch-cut twist sigma_cut^(q) ~ Lambda^(1/4) e^(i q pi h) combined with Powell's Dirac fermion insertions so both chiralities collapse identically to the scalar magnetic height vortex V_{mp 1}^m = Lambda^(1/4) e^{mp i pi tilde{h}} (monodromy mp 1, scaling dimension Delta_m = 1/4) alongside an exact torus Poisson-summation T-duality identity and constructive Woodbury + Fisher-Hartwig normalization C_sq = 2^(-7/12) e^(1/2) A_G^(-6) and C_hc = 2^(-5/6) 3^(1/4) e^(1/2) A_G^(-6); and (iii) exact verification against Fisher-Stephenson asymptotics and finite-torus enumerations. Pure Lean 4.36.0 core formalization (DimerMonomerBosonization.lean, 913 lines, 248 audited declarations, standard axioms only) and independent pure-stdlib Python verifier (verify_all.py, all 4 suites pass).",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "dimer model",
+    "monomer-dimer",
+    "Grassmann integral",
+    "bosonization",
+    "height field",
+    "topological defect",
+    "Fisher-Hartwig",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2606.17154",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2301.09665",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.11118v1",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

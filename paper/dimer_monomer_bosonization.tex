@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Constructive Derivation of the Monomer--Topological-Defect Correspondence from the Grassmann-Integral Representation of the Two-Dimensional Classical Dimer Model}
+\author{sntntHb}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Starting from the exact bipartite Grassmann-integral representation of the close-packed classical dimer model on the square ($\mathfrak{z}=4$) and honeycomb ($\mathfrak{z}=3$) lattices developed by Powell (\texttt{arXiv:2606.17154}), we give a constructive, normalization-complete derivation of the correspondence between microscopic monomers and magnetic topological-defect (vortex) operators of the dual continuum height field $h$ (resolving OpenProblemBench \texttt{ORB-PHYS-60} / \texttt{ARXC-30110}). First, deleting a finite monomer set $\mathcal{M} = \mathcal{M}_A \cup \mathcal{M}_B$ inserts $\prod_{a=1}^{k_A}\bar\psi_{i_a}\prod_{b=1}^{k_B}\psi_{j_b}$ into the Grassmann integral: $U(1)$ sublattice charge conservation forces exact vanishing whenever $k_A \neq k_B$, while for $k_A = k_B = k$ merging the $\mathfrak{z}$ surrounding plaquettes produces an even-parity puncture face whose odd Kasteleyn clockwork parity is restored by a dual $\mathbb{Z}_2$ Dirac-string branch cut $\Gamma^*$ inside $[0,L_x)\times[0,L_y)$ preserving the signed spin-sector sum $\frac{1}{2}\sum_{\mathbf{p}\in\{0,1\}^2}\varpi_{\mathbf{p}} Z_{\mathbf{p}}(\mathcal{M})$ with exact interior $\mathbb{Z}_2$ gauge invariance and endpoint-plaquette invariance. Second, in the continuum Dirac limit, Fujikawa chiral decoupling maps the $\pi$-flux curl of $\Gamma^*$ to the half-charge twist operator $\sigma_{\mathrm{cut}}^{(q)} \sim \Lambda^{1/4} e^{\mathrm{i}q\pi h}$ ($q=\pm 1$); multiplying by Powell's Grassmann mode expansion causes both Dirac chiralities to collapse identically onto the scalar magnetic vortex operator $V_{-1}^m = \Lambda^{1/4} e^{-\mathrm{i}\pi\tilde{h}}$ on $A$ ($\oint \nabla h \cdot d\boldsymbol{\ell} = -1$) and $V_{+1}^m = \Lambda^{1/4} e^{+\mathrm{i}\pi\tilde{h}}$ on $B$ ($\oint \nabla h \cdot d\boldsymbol{\ell} = +1$) of scaling dimension $\Delta_m = 1/4$ (and spin-1 subleading corrections of dimension $5/4$ giving $O(r^{-2})$), while an exact Poisson-summation T-duality identity maps the spin-sector sum bijectively onto the dipole-shifted integer flux sum. Third, Woodbury reduction plus Fisher--Hartwig Toeplitz asymptotics fix constructively the exact amplitudes $C_{\mathrm{sq}} = 2^{-7/12}e^{1/2}A_G^{-6}$ and $C_{\mathrm{hc}} = 2^{-5/6}3^{1/4}e^{1/2}A_G^{-6}$ in plaquette-spacing units ($\tau = 1$), reproducing Fisher--Stephenson's $G_m(r)\sim C_{\mathrm{lat}}r^{-1/2}$ decay and matching exact finite-torus enumerations. Algebraic, combinatorial, Berezin, gauge, parity, spin-sector, and exponent identities are verified in pure Lean~4 (\texttt{v4.36.0} core, $913$ lines, $248$ declarations) alongside independent Python checks (\texttt{verify\_all.py}).
+\end{abstract}
+
+\section{Punctured-Torus Grassmann Integral and Dirac-String Branch Cut}
+
+Following Powell~\cite{Powell2026}, consider a balanced bipartite $L_x \times L_y$ torus $G = (A \cup B, E)$ ($|A| = |B| = N$) covering the square ($\mathfrak{z}=4$) and honeycomb ($\mathfrak{z}=3$) lattices uniformly. In the bipartite Berezin integral over independent Grassmann generators $\bar\psi_i$ ($i \in A$) and $\psi_j$ ($j \in B$) with Kasteleyn matrix $D_{\mathbf{p}}$ ($\boldsymbol{\phi} = -\mathbf{t} + \pi\mathbf{p}$, $\mathbf{p} \in \{0,1\}^2$, $\varpi_{\mathbf{p}} = (-1)^{(1-p_x)(1-p_y)}$), deleting $\mathcal{M} = \mathcal{M}_A \cup \mathcal{M}_B$ ($|\mathcal{M}_A|=k_A$, $|\mathcal{M}_B|=k_B$) inserts $\prod_{a=1}^{k_A}\bar\psi_{i_a}\prod_{b=1}^{k_B}\psi_{j_b}$ directly into the integral. Under $\bar\psi_i \mapsto e^{\mathrm{i}\alpha}\bar\psi_i$, $\psi_j \mapsto e^{-\mathrm{i}\alpha}\psi_j$, the Boltzmann weight $\exp(-\bar\psi D \psi)$ is neutral while the monomer monomial carries charge $k_A - k_B$, so the Berezin top-form vanishes identically whenever $k_A \neq k_B$ (\texttt{berezin\_monomer\_selection\_rule}, \texttt{same\_sublattice\_pair\_impossible\_AA/BB}).
+
+When $k_A = k_B = k$, deleting $v \in \mathcal{M}$ merges $\mathfrak{z}$ odd-parity faces into one puncture $F_v$ of even clockwise parity $c(F_v) \equiv \mathfrak{z}\cdot 1 - \mathfrak{z} \equiv 0 \pmod 2$ (\texttt{puncture\_parity\_even}, \texttt{square\_puncture\_even}, \texttt{honeycomb\_puncture\_even}). Introducing a dual $\mathbb{Z}_2$ 1-chain $\Gamma^*$ inside $[0, L_x)\times[0, L_y)$ with $\partial\Gamma^* = \{F_v : v\in\mathcal{M}\} \pmod 2$ defines $(D_{\mathbf{p}}^{(\Gamma^*)})_{ij} = (-1)^{\chi_{\Gamma^*}(ij)}(D_{\mathbf{p}})_{ij}$, restoring odd parity at every puncture while preserving all interior faces. Combining Powell's spin-sector orthogonality $\frac{1}{2}\sum_{\mathbf{p}}\varpi_{\mathbf{p}}(-1)^{\mathbf{m}\cdot\mathbf{p}} = -\varpi_{\mathbf{m}}$ (\texttt{powell\_varpi\_character\_orthogonality}) and coprime cancellation $-\varpi_{N_c\mathbf{w}} = (-1)^{N_c}$ (\texttt{torus\_link\_coprime\_cancellation}) yields
+\[
+Z(\mathcal{M};\mathbf{t},a,J) = \pm \frac{1}{2}\sum_{\mathbf{p}\in\{0,1\}^2} \varpi_{\mathbf{p}}\,
+\frac{e^{S_{c_0} + \mathrm{i}\Phi_{\max}(\phi_y-\pi p_y)}}{\prod_{r\in A}(-(D_{\mathbf{p}}^{(0)})_{r,j_0(r)})}
+\int \Big(\prod_{i,j} d\bar\psi_i d\psi_j\Big)\Big(\prod_{a=1}^k \bar\psi_{i_a}\psi_{j_a}\Big) e^{-\bar\psi D_{\mathbf{p}}^{(\Gamma^*)}\psi}.
+\]
+Deforming $\Gamma^*$ across an interior vertex $v \notin \mathcal{M}$ conjugates $D_{\mathbf{p}}^{(\Gamma^*)}$ by a diagonal sign (\texttt{dirac\_string\_interior\_gauge\_invariance}), while moving the endpoint among the $\mathfrak{z}$ faces around $v \in \mathcal{M}$ flips only edges incident to $v$, which annihilate against $\bar\psi_v^2 = \psi_v^2 = 0$ (\texttt{dirac\_string\_endpoint\_invariance}).
+
+\section{Fujikawa Bosonization, Chiral Collapse, and Torus T-Duality}
+
+Around the two Dirac points $\mathbf{k}_\pm = \pm\frac{1}{2}\mathbf{Q}$, Powell's spinor expansion gives a continuum massless Dirac fermion coupled to the singular branch-cut gauge field $a_\mu^{\mathrm{cut}}$ with curl $F^{\mathrm{cut}}(\mathbf{r}) = \sum_{a=1}^k [q_a\pi\delta^2(\mathbf{r}-\mathbf{r}_a) - q_a'\pi\delta^2(\mathbf{r}-\mathbf{r}_a')]$ ($q_a, q_a' \in \{\pm 1\}$). By Powell's Fujikawa chiral decoupling, $a_\mu^{\mathrm{cut}}$ couples to the continuum height $h = h_L + h_R$ via $\exp(\mathrm{i}\int F^{\mathrm{cut}}h\,d^2\mathbf{r})$, bosonizing the $\pi$-flux twist to $\sigma_{\mathrm{cut}}^{(q)} \leftrightarrow \Lambda^{1/4} e^{\mathrm{i}q\pi(h_L + h_R)}$. Matching $\bar\psi_\pm \psi_\mp \leftrightarrow \Lambda e^{\pm 2\pi\mathrm{i}h}$ fixes the fermion fields $\psi_\pm \sim \Lambda^{1/2} e^{\mp 2\pi\mathrm{i}h_L/h_R}$ and $\bar\psi_\pm \sim \Lambda^{1/2} e^{\pm 2\pi\mathrm{i}h_L/h_R}$. Forming the composite monomer insertion $\chi\cdot\sigma_{\mathrm{cut}}^{(q)}$ with the dual height $\tilde{h} = h_L - h_R$ (\texttt{monomer\_A/B\_chiral\_collapse}):
+\begin{itemize}
+\item On $A$: $\psi_+ e^{+\mathrm{i}\pi h} \sim \Lambda^{1/4} e^{-\mathrm{i}\pi\tilde{h}}$ and $\psi_- e^{-\mathrm{i}\pi h} \sim \Lambda^{1/4} e^{-\mathrm{i}\pi\tilde{h}}$ both collapse to $V_{-1}^m(\mathbf{r}) = \Lambda^{1/4} e^{-\mathrm{i}\pi\tilde{h}(\mathbf{r})}$.
+\item On $B$: $\bar\psi_- e^{+\mathrm{i}\pi h} \sim \Lambda^{1/4} e^{+\mathrm{i}\pi\tilde{h}}$ and $\bar\psi_+ e^{-\mathrm{i}\pi h} \sim \Lambda^{1/4} e^{+\mathrm{i}\pi\tilde{h}}$ both collapse to $V_{+1}^m(\mathbf{r}') = \Lambda^{1/4} e^{+\mathrm{i}\pi\tilde{h}(\mathbf{r}')}$.
+\end{itemize}
+Because $\langle h(z,z^*)\tilde{h}(0)\rangle = \frac{\mathrm{i}}{2\pi^2}\arg(z)$, $V_{\mp 1}^m$ induces height monodromy $\oint_{\mathrm{ccw}}\nabla h\cdot d\boldsymbol{\ell} = \mp 1$ and has scaling dimension $\Delta_m = \frac{1}{4}$ ($2\Delta_m = \frac{1}{2}$, conformal spin $0$), while crossed chiralities give spin-$1$ operators of dimension $\Delta = \frac{5}{4}$ producing $O(r^{-2})$ subleading terms (\texttt{monomer\_vortex\_scaling\_dim}, \texttt{monomer\_subleading\_spin1\_dim}). Moreover, the exact Poisson-summation T-duality identity $\mathrm{mag}(\mathbf{p};\boldsymbol{\delta},\rho) = \varpi_{\mathbf{p}}\,Q(\pi\mathbf{p}+\pi\boldsymbol{\delta}^\perp;\rho)$ converts $\frac{1}{2}\sum_{\mathbf{p}}\varpi_{\mathbf{p}}Z_{\mathbf{p}}(\mathcal{M})$ directly into the sum over integer height-flux sectors $\boldsymbol{\Phi} \in \mathbb{Z}^2$ shifted by the vortex-dipole tilt $\boldsymbol{\delta}_{\mathcal{M}}$.
+
+\section{Constructive Normalization and Fisher--Stephenson Asymptotics}
+
+Applying Woodbury's determinant identity $D^{(\Gamma^*)} = D_0 + UV^T$ along $\Gamma^*$ reduces $G_m(\mathbf{r}_1,\mathbf{r}_2) = Z(\{\mathbf{r}_1,\mathbf{r}_2\})/Z(0)$ constructively to a finite Fisher--Hartwig Toeplitz determinant (\texttt{fisher\_hartwig\_exponent\_match}). In plaquette-spacing units ($\tau = 1$):
+\begin{itemize}
+\item On the square lattice, the punctured minor satisfies $|\det(D_{\mathbf{p}}^{(\Gamma^*)}|_{A\setminus\{m_A\},B\setminus\{m_B\}})| = \frac{1}{2}|\det(D_{\mathbf{p}}^{(\Gamma^*)})|$ and Fisher--Hartwig evaluation gives $C_{\mathrm{sq}} = 2^{-7/12}e^{1/2}A_G^{-6} \approx 0.24737182$, fixing $\mathcal{N}_{\mathrm{sq}} = (2\pi)^{1/4}C_{\mathrm{sq}}^{1/2}$.
+\item On the honeycomb lattice ($\tau = 1$, $u = 1/\sqrt{3}$), choosing $\Gamma^*$ along $\mathbf{e}_1$ produces a bordered scalar Toeplitz determinant with symbol $\sigma_{\mathrm{hc}}(\theta) = 1 - 2\mathbf{1}_{|\theta|<\pi/3}$ (Dirac jumps $\pm 1/2$ at $\theta = \pm\pi/3$), yielding $C_{\mathrm{hc}} = 2^{-5/6}3^{1/4}e^{1/2}A_G^{-6} \approx 0.27376192$ ($C_{\mathrm{hc}}/C_{\mathrm{sq}} = (3/2)^{1/4}$) and $\mathcal{N}_{\mathrm{hc}} = (2\pi)^{1/4}C_{\mathrm{hc}}^{1/2}$.
+\end{itemize}
+Exact finite-torus enumerations ($4\times 4$ square: all $64$ $AB$ pairs; $3\times 2$ honeycomb: all $144$ $AB$ pairs; same-sublattice zeros; $4$-monomer sets; $16\times 16$ spin-sector CFT ratios) and Woodbury asymptotics up to $(20,19)$ square ($G_m r^{1/2}=0.24729110$) and $n=120$ honeycomb ($G_m r^{1/2}=0.27375767$) confirm every prediction (\texttt{verify\_all.py}).
+
+\begin{thebibliography}{9}
+\bibitem{Powell2026} S. Powell, \emph{Derivation of height field theory for the two-dimensional classical dimer model from a Grassmann-integral representation}, \texttt{arXiv:2606.17154} (2026).
+\bibitem{WP2023} N. Wilkins and S. Powell, \emph{Derivation of field theory for the classical dimer model using bosonization}, Phys.\ Rev.\ E \textbf{107}, 054126 (2023), \texttt{arXiv:2301.09665}.
+\bibitem{FS1963} M. E. Fisher and J. Stephenson, \emph{Statistical Mechanics of Dimers on a Plane Lattice. II. Dimer Correlations and Monomers}, Phys.\ Rev.\ \textbf{132}, 1411 (1963).
+\bibitem{AF2014} N. Allegra and J.-Y. Fortin, \emph{Grassmannian representation of the two-dimensional monomer-dimer model}, Phys.\ Rev.\ E \textbf{89}, 062107 (2014), \texttt{arXiv:1402.5512}.
+\end{thebibliography}
+
+\end{document}

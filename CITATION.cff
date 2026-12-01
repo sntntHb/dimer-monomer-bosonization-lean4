@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, paper, or verification suite, please cite using these metadata."
+title: "Constructive Derivation of the Monomer-Topological-Defect Correspondence from the Grassmann-Integral Representation of the 2D Classical Dimer Model: Formal Proof in Lean 4"
+type: software
+authors:
+  - alias: "sntntHb"
+version: "1.0.0"
+date-released: "2026-12-02"
+repository-code: "https://github.com/sntntHb/dimer-monomer-bosonization-lean4"
+license: "MIT"
+keywords:
+  - "dimer model"
+  - "Grassmann integral"
+  - "bosonization"
+  - "height model"
+  - "Fisher-Hartwig asymptotics"
+  - "Lean 4"
