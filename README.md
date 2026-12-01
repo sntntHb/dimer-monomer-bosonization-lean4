@@ -1,6 +1,14 @@
 # Constructive Monomer–Topological-Defect Correspondence in the 2D Classical Dimer Model (`ORB-PHYS-60`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24726029.svg)](https://doi.org/10.5281/zenodo.24726029)
+[![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.24726028-blue)](https://doi.org/10.5281/zenodo.24726028)
+[![Unsolved Science PR](https://img.shields.io/badge/Unsolved%20Science-PR%20%233556%20(CI%203%2F3%20PASS)-brightgreen)](https://github.com/Okidoki9903/unsolved-science/pull/3556)
+
 A **self-contained pure Lean 4 (`v4.36.0`) core formalization** and standalone mathematical paper resolving **ORB-PHYS-60** inside OpenProblemBench (`ARXC-30110`, [`arXiv:2610.11118v1`](https://arxiv.org/abs/2610.11118v1)): starting constructively from Powell's exact bipartite Grassmann-integral representation ([`arXiv:2606.17154`](https://arxiv.org/abs/2606.17154)) on both the **square** ($`\mathfrak{z}=4`$) and **honeycomb** ($`\mathfrak{z}=3`$) lattices, we derive the correspondence between microscopic monomers, dual Dirac-string $`\mathbb{Z}_2`$ branch cuts, spin-sector weights, and magnetic vortex operators $`V_{\mp 1}^m \sim \Lambda^{1/4} e^{\mp \mathrm{i}\pi \tilde{h}}`$ of the continuum height field, including the exact lattice-to-continuum normalizations $`C_{\mathrm{sq}}`$ and $`C_{\mathrm{hc}}`$.
+
+- **Version DOI (v1.0.0):** [`10.5281/zenodo.24726029`](https://doi.org/10.5281/zenodo.24726029)
+- **Concept DOI (All versions):** [`10.5281/zenodo.24726028`](https://doi.org/10.5281/zenodo.24726028)
+- **Unsolved Science PR:** [Okidoki9903/unsolved-science#3556](https://github.com/Okidoki9903/unsolved-science/pull/3556) (CI 3/3 PASS)
 
 ---
 
