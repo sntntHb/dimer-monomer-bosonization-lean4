@@ -1,5 +1,7 @@
 # Constructive Monomer–Topological-Defect Correspondence in the 2D Classical Dimer Model (`ORB-PHYS-60`)
 
+[![Verify Lean 4](https://github.com/sntntHb/dimer-monomer-bosonization-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/dimer-monomer-bosonization-lean4/actions/workflows/verify.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24726029.svg)](https://doi.org/10.5281/zenodo.24726029)
 [![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.24726028-blue)](https://doi.org/10.5281/zenodo.24726028)
 [![Unsolved Science PR](https://img.shields.io/badge/Unsolved%20Science-PR%20%233556%20(CI%203%2F3%20PASS)-brightgreen)](https://github.com/Okidoki9903/unsolved-science/pull/3556)
